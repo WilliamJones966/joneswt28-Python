@@ -40,6 +40,9 @@ while running:
     pygame.draw.rect(screen, (120, 200, 230), (475, 345, 40, 40))
     pygame.draw.rect(screen, (120, 200, 230), (530, 345, 40, 40))
 
+
+
+
     clock.tick(60)
 
     pygame.display.flip()

@@ -12,11 +12,25 @@ Explanation video: http://youtu.be/vRB_983kUMc
 import pygame
 import math
 import random
+import time
 
 class Drop:
-    def __init__(self):
-        self.x = random.randint(1,699)
-        self.y = random.randint(1,499)
+    def __init__(self, colour, size, velocity):
+        self.x = 0
+        self.y = 0
+        self.colour = colour
+        self.size = size
+        self.velocity = velocity
+
+
+    def move(self):
+        if self.y > 500:
+            self.x = random.randint(-2,702)
+            self.y = 0
+        self.y = self.y + self.velocity
+
+    def draw(self):
+        pygame.draw.rect(screen, self.colour, [self.x, self.y, 3, 2])
 
 
 # Define some colors
@@ -46,7 +60,10 @@ frame = 800
 frames = 1200
 cx, cy = 320, 500   # Centre
 a, b = 600, 490     # Semi-major and semi-minor axes
-drops = [Drop() for _ in range(1000)]
+drops = [Drop(random.choice([LIGHTBLUE,WHITE,RED]), random.randint(1,6), random.randint(5,10)) for _ in range(1000)]
+for drop in drops:
+    drop.x = random.randint(-2,702)
+    drop.y = random.randint(-2,502)
 
 # -------- Main Program Loop -----------
 while not game_over:
@@ -60,12 +77,9 @@ while not game_over:
     x = round(cx + a * math.cos(theta))
     y = round(cy + b * math.sin(theta))
     frame = (frame + 1) % frames
-    for i in drops:
-        if i.x > 500:
-            i.y = 0
-            i.x = random.randint(1,699)
-        i.y = i.y + 3
-    
+    for drop in drops:
+        drop.move()
+       
 
     # --- Screen-clearing code goes here
 
@@ -87,13 +101,25 @@ while not game_over:
         pygame.draw.rect(screen, BLACK, [0, 0, 700, 300], 0)
 
     # House
-    pygame.draw.rect(screen, RED, [300, 200, 100, 100], 0)
+    pygame.draw.rect(screen, (100, 170, 110), (400, 325, 200, 125))
+    pygame.draw.polygon(screen, (150, 55, 45), [(380, 325), (500, 245), (620, 325)])
+    pygame.draw.rect(screen, (100, 65, 40), (420, 370, 45, 80))
+    pygame.draw.rect(screen, (120, 200, 230), (475, 345, 40, 40))
+    pygame.draw.rect(screen, (120, 200, 230), (530, 345, 40, 40))
 
     # Sun
     pygame.draw.ellipse(screen, YELLOW, [x, y, 60, 60], 0)
 
-    for i  in drops:
-        pygame.draw.rect(screen, LIGHTBLUE, [i[0], i[1], 3, 2])
+    for i in drops:
+        i.draw()
+
+
+    if random.randint(1,100) == 1:
+        screen.fill(RED)
+        pygame.display.flip()
+        time.sleep(1)
+
+
 
     # --- Go ahead and update the screen with what we've drawn.
     pygame.display.flip()
